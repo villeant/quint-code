@@ -35,14 +35,14 @@ REPO_URL="https://github.com/m0n0x41d/quint-code"
 BRANCH="main"
 
 # Platform data (parallel arrays)
-PLATFORMS=("claude" "cursor" "gemini" "codex")
-PLATFORM_NAMES=("Claude Code" "Cursor" "Gemini CLI" "Codex CLI")
-PLATFORM_PATHS=(".claude/commands" ".cursor/commands" ".gemini/commands" ".codex/prompts")
-PLATFORM_SCOPE=("local" "local" "local" "global")
-PLATFORM_EXT=("md" "md" "toml" "md")
+PLATFORMS=("claude" "cursor" "gemini" "codex" "github-copilot")
+PLATFORM_NAMES=("Claude Code" "Cursor" "Gemini CLI" "Codex CLI" "GitHub Copilot")
+PLATFORM_PATHS=(".claude/commands" ".cursor/commands" ".gemini/commands" ".codex/prompts" ".github/prompts")
+PLATFORM_SCOPE=("local" "local" "local" "global" "local")
+PLATFORM_EXT=("md" "md" "toml" "md" "md")
 
 # Selection state (0=false, 1=true)
-SELECTED=(1 0 0 0)  # Claude selected by default
+SELECTED=(1 0 0 0 0)  # Claude selected by default
 
 CURRENT_INDEX=0
 INSTALL_GLOBAL=false
@@ -543,10 +543,11 @@ print_usage() {
     echo "  ./install.sh --uninstall  Uninstall mode"
     echo ""
     echo "Platforms:"
-    echo "  --claude    Claude Code (.claude/commands/)"
-    echo "  --cursor    Cursor (.cursor/commands/)"
-    echo "  --gemini    Gemini CLI (.gemini/commands/)"
-    echo "  --codex     Codex CLI (~/.codex/prompts/)"
+    echo "  --claude          Claude Code (.claude/commands/)"
+    echo "  --cursor          Cursor (.cursor/commands/)"
+    echo "  --gemini          Gemini CLI (.gemini/commands/)"
+    echo "  --codex           Codex CLI (~/.codex/prompts/)"
+    echo "  --github-copilot  GitHub Copilot (.github/prompts/)"
     echo ""
     echo "Options:"
     echo "  -g, --global     Install/uninstall from home directory"
@@ -554,9 +555,10 @@ print_usage() {
     echo "  -h, --help       Show this help"
     echo ""
     echo "Examples:"
-    echo "  ./install.sh --all -g          Install all platforms globally"
-    echo "  ./install.sh --uninstall --all Uninstall all platforms (local)"
-    echo "  ./install.sh -u -g --cursor    Uninstall Cursor globally"
+    echo "  ./install.sh --all -g               Install all platforms globally"
+    echo "  ./install.sh --github-copilot       Install GitHub Copilot locally"
+    echo "  ./install.sh --uninstall --all      Uninstall all platforms (local)"
+    echo "  ./install.sh -u -g --cursor         Uninstall Cursor globally"
     echo ""
 }
 
@@ -601,9 +603,14 @@ main() {
                 SELECTED[3]=1
                 shift
                 ;;
+            --github-copilot)
+                cli_mode=true
+                SELECTED[4]=1
+                shift
+                ;;
             --all)
                 cli_mode=true
-                SELECTED=(1 1 1 1)
+                SELECTED=(1 1 1 1 1)
                 shift
                 ;;
             *)
