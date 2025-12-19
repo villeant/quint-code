@@ -584,27 +584,42 @@ main() {
                 shift
                 ;;
             --claude)
-                cli_mode=true
+                if [[ "$cli_mode" == false ]]; then
+                    SELECTED=(0 0 0 0 0)
+                    cli_mode=true
+                fi
                 SELECTED[0]=1
                 shift
                 ;;
             --cursor)
-                cli_mode=true
+                if [[ "$cli_mode" == false ]]; then
+                    SELECTED=(0 0 0 0 0)
+                    cli_mode=true
+                fi
                 SELECTED[1]=1
                 shift
                 ;;
             --gemini)
-                cli_mode=true
+                if [[ "$cli_mode" == false ]]; then
+                    SELECTED=(0 0 0 0 0)
+                    cli_mode=true
+                fi
                 SELECTED[2]=1
                 shift
                 ;;
             --codex)
-                cli_mode=true
+                if [[ "$cli_mode" == false ]]; then
+                    SELECTED=(0 0 0 0 0)
+                    cli_mode=true
+                fi
                 SELECTED[3]=1
                 shift
                 ;;
             --github-copilot)
-                cli_mode=true
+                if [[ "$cli_mode" == false ]]; then
+                    SELECTED=(0 0 0 0 0)
+                    cli_mode=true
+                fi
                 SELECTED[4]=1
                 shift
                 ;;
